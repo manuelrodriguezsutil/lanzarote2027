@@ -2,7 +2,7 @@
 
 class BBDD
 {
-    private static $instancia = null;
+    private static ?BBDD $instancia = null;
 
     private mysqli $conexion;
 

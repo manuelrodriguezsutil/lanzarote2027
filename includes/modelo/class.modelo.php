@@ -2,17 +2,20 @@
 
 class Modelo
 {
-    public string $tabla;
-    private array $claves;
 
-    function inicializar(array $datos)
+    function inicializar($datos)
     {
+
         $query = new Query("
-            SELECT COLUMN_NAME
+
+            SELECT COLUMN_NAME 
             FROM   information_schema.columns
-            WHERE  table_name = '{$this->tabla}'
+            WHERE  table_name = '{$this->tabla}' 
             AND    table_schema = '" . BBDD::$baseDatos . "';
+
+
         ");
+
 
         while ($registro = $query->recuperar()) {
             $campo_nuevo = $registro['COLUMN_NAME'];
@@ -21,14 +24,15 @@ class Modelo
         }
     }
 
-    function eliminar(string $id)
+    function eliminar($id)
     {
         $query = new Query("
             DELETE FROM {$this->tabla} WHERE id = '{$id}';
         ");
     }
 
-    function recuperar(string $id)
+
+    function recuperar($id)
     {
         $query = new Query("
             SELECT *
@@ -43,7 +47,7 @@ class Modelo
         return $registro;
     }
 
-    function sincronizar_con_campo(string $id)
+    function sincronizar_con_campo($id)
     {
         $this->recuperar($id);
 
@@ -51,38 +55,51 @@ class Modelo
             Campo::val($clave, $valor);
     }
 
-    function insertar(array $registro)
+
+
+    function insertar($registro)
     {
         $claves_insertar = $values_insertar = '';
 
+
         foreach ($registro as $clave => $valor) {
+
             $claves_insertar .= " {$clave}, ";
             $values_insertar .= " '{$valor}', ";
         }
+
 
         $sql = "
             INSERT INTO {$this->tabla}
             (
                  {$claves_insertar}
 
-                 fecha_alta
-                ,ip_alta
+                 fecha_alta   
+                ,ip_alta      
+
             )
             VALUES
             (
                 {$values_insertar}
 
+
                  now()
-                ,'" . $_SERVER['SERVER_ADDR'] . "'
+                ,'" . $_SERVER['SERVER_ADDR']    . "'
+                
             );
+        
         ";
+
+        //echo $sql;exit;
+
 
         $query = new Query($sql);
 
         return $query->total;
     }
 
-    function modificar(array $registro, string $id)
+
+    function modificar($registro, $id)
     {
         $updates = '';
 
@@ -90,18 +107,22 @@ class Modelo
             $updates .= " {$clave} = '{$valor}', ";
         }
 
+
         $query = new Query("
             UPDATE {$this->tabla}
 
             SET {$updates}
-                 fecha_modi         = now()
-                ,ip_modi            = '" . $_SERVER['SERVER_ADDR'] . "'
+                fecha_modi         = now()
+                ,ip_modi            = '" . $_SERVER['SERVER_ADDR']    . "'
 
             WHERE id = '{$id}'
+        
         ");
 
         return $query->total;
     }
+
+
 
     function listado($consulta = [])
     {
@@ -129,6 +150,7 @@ class Modelo
 
         $devolver['total_registros'] = $registro['total_registros'];
 
+
         $query = new Query("
             SELECT {$select}
             FROM {$this->tabla}
@@ -138,12 +160,12 @@ class Modelo
         ");
 
         $registros = array();
-
         while ($registro = $query->recuperar()) {
             $registros[$registro['id']] = $registro;
         }
 
         $devolver['registros'] = $registros;
+
 
         return $devolver;
     }

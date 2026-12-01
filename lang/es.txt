@@ -5,13 +5,19 @@ alta:Alta
 error_caracteres:el %s debe tener al menos %s caracteres
 error_formato_invalido:%s no tiene un formato válido
 operacion_exito:Operación realizada con éxito
-introduce_tu:Introduce tu %s
+placeholder_nombre:Introduce tu nombre
+placeholder_apellido1:Introduce tu primer apellido
+placeholder_apellido2:Introduce tu segundo apellido
+placeholder_email:Introduce tu E-mail
+placeholder_fecha_nacimiento:Introduce tu fecha de nacimiento
 email_generico:nombre@dominio.es
 nombre:Nombre
 apellido1:Primer Apellido
 apellido2:Segundo Apellido
 fecha_nacimiento:Fecha Nacimiento
 email:E-mail
+municipio:Municipio
 alta_usuario:Alta de usuario
 anterior:Anterior
 siguiente:Siguiente
+valor_obligatorio: El valor es obligatorio

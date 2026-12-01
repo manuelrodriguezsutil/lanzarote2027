@@ -2,8 +2,7 @@
 
 class Idioma
 {
-    private static $instancia = null;
-
+    private static ?Idioma $instancia = null;
     public static $lit = array();
 
     private function __construct()
@@ -18,7 +17,6 @@ class Idioma
         if ($decriptor) {
             while ($linea = fgets($decriptor)) {
                 $linea = trim($linea);
-
                 $partes_linea = explode(':', $linea);
 
                 self::$lit[$partes_linea[0]] = $partes_linea[1];
@@ -35,10 +33,9 @@ class Idioma
         return self::$instancia;
     }
 
-    public static function lit($campo)
+    public static function lit(string $campo)
     {
         self::getInstancia();
-
         return self::$lit[$campo];
     }
 

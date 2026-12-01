@@ -1,31 +1,35 @@
-
-
-
-.error label,.error input{
-    color:#ff0000;
+.error label,
+.error input,
+.error {
+    color: #ff0000;
 }
 
-.error input{
-    border:1px solid #ff0000;
+.errorspan {
+    font-size: 10px;
 }
 
-.info_errores{
+.error input {
+    border: 1px solid #ff0000;
+}
+
+.info_errores {
     background-color: #b85656;
     border-radius: 10px;
-    color:#ccc;
+    color: #ccc;
 
     border: 1px solid #ff0000;
     padding: 15px 10px;
 }
 
-[readonly="readonly"]{
+[readonly="readonly"] {
     color: #6a6a6a;
     background: #c2c1c1;
 }
 
-.idiomas{
+.idiomas {
     margin-left: 0.5em;
 }
-.idiomas img{
+
+.idiomas img {
     width: 2em;
 }
