@@ -18,6 +18,8 @@ fecha_nacimiento:Fecha Nacimiento
 email:E-mail
 municipio:Municipio
 alta_usuario:Alta de usuario
+alta_curso:Alta de curso
+tutor:ID Tutor
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio

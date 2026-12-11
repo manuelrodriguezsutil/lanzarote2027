@@ -24,11 +24,12 @@ spl_autoload_register(function ($class_name) {
         case 'Email':
         case 'Text':
         case 'Select':
+        case 'RadioButton':
             $subdirectorio = '';
             break;
 
         default:
-            $subdirectorio = 'modelo/';
+            $subdirectorio = strpos($class_name, 'Controlador') ? 'controlador/' : 'modelo/';
             break;
     }
     require_once "includes/{$subdirectorio}class." . strtolower($class_name) . '.php';

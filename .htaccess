@@ -2,9 +2,12 @@ RewriteEngine On
 
 
 
-RewriteRule ^usuarios/([^/]+)/([0-9]+)/?$ index.php?seccion=usuarios&oper=$1&pagina=$2 [L]
+RewriteRule ^usuarios/([^/]+)/([0-9]+)/?$ index.php?seccion=usuarios&oper=$1&pagina=$2&id=$2 [L]
+
+RewriteRule ^cursos/([^/]+)/([0-9]+)/?$ index.php?seccion=cursos&oper=$1&pagina=$2&id=$2 [L]
 
 RewriteRule ^usuarios/([^/]+)/?$ index.php?seccion=usuarios&oper=$1 [L]
+RewriteRule ^cursos/([^/]+)/?$ index.php?seccion=cursos&oper=$1 [L]
 
 #RewriteRule ^producto/([0-9]+)$ index.php?seccion=producto&id=$1 [L]
 

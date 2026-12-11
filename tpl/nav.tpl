@@ -11,7 +11,7 @@
         <div class="drawer-body mb-3 lg:mb-0">
           <ul class="nav navbar-nav ms-auto lg:gap-4">
             <li class="nav-item"><a class="nav-link" href="/usuarios/listado/0">{usuarios}</a></li>
-            <li class="nav-item"><a class="nav-link" href="/#work">Our work</a></li>
+            <li class="nav-item"><a class="nav-link" href="/cursos/listado/0">Cursos</a></li>
             <li class="nav-item"><a class="nav-link" href="/#money">Where money goes</a></li>
             <li class="nav-item"><a class="nav-link" href="/#stories">Stories</a></li>
             <li class="nav-item"><a class="nav-link" href="/#help">Get involved</a></li>

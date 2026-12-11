@@ -9,7 +9,7 @@ class Template
         $this->templateDir = rtrim($templateDir, '/');
     }
 
-    public function render(string $file, $vars = [])
+    public function render($file, $vars = [])
     {
         $path = "{$this->templateDir}/{$file}.tpl";
 
@@ -25,23 +25,51 @@ class Template
         return $contenido;
     }
 
-    static function header(string $titulo, $descripcion = '')
+    static function seccion()
+    {
+        $contenido = '';
+
+        switch (Campo::val('seccion')) {
+            case 'usuarios':
+                $contenido = UsuarioControlador::pintar();
+                break;
+
+            case 'cursos':
+                $contenido = CursoControlador::pintar();
+                break;
+
+            default:
+                $contenido = PortadaControlador::pintar();
+                break;
+        }
+
+        return $contenido;
+    }
+
+    static function volver($url_volver, $h1)
+    {
+        return "
+            <a href=\"{$url_volver}\" class=\"btn-solid theme-info mb-5\">Volver <i class=\"bi bi-arrow-return-left\"></i></a>
+            <h1>{$h1}</h1>
+        ";
+    }
+
+    static function header($titulo, $descripcion = '')
     {
         $template = new Template();
 
         return $template->render('header', [
             'titulo'      => $titulo,
-            'descripcion' => $descripcion
+            'descripcion' => '$descripcion'
         ]) .
             $template->render('nav', [
-                'usuarios'    => Idioma::lit('usuarios')
+                'usuarios'      => Idioma::lit('usuarios')
             ]);
     }
 
     static function footer()
     {
         $template = new Template();
-
         return $template->render('footer');
     }
 }
